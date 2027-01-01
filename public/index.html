@@ -1,1 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>REAL LIFE SMP | Owner Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
 
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">RLS</div>
+      <div>
+        <h2>REAL LIFE SMP</h2>
+        <small>OWNER CONTROL PANEL</small>
+      </div>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+    <nav>
+      <button class="nav-item active" data-page="overview">◈ Overview</button>
+      <button class="nav-item" data-page="members">♙ Members</button>
+      <button class="nav-item" data-page="tickets">▤ Tickets</button>
+      <button class="nav-item" data-page="moderation">⚒ Moderation</button>
+      <button class="nav-item" data-page="economy">＄ Economy</button>
+      <button class="nav-item" data-page="welcome">✦ Welcome System</button>
+      <button class="nav-item" data-page="verification">✓ Verification</button>
+      <button class="nav-item" data-page="commands">⌘ Commands</button>
+      <button class="nav-item" data-page="logs">▥ Activity Logs</button>
+      <button class="nav-item" data-page="settings">⚙ Settings</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="owner-mini">
+        <div class="avatar">S</div>
+        <div>
+          <strong>SPIDER</strong>
+          <small>SERVER OWNER</small>
+        </div>
+      </div>
+      <button id="logoutBtn" class="logout">↪ LOGOUT</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menuBtn" class="menu-btn">☰</button>
+      <div>
+        <h1 id="pageTitle">Overview</h1>
+        <p>REAL LIFE SMP / OWNER PANEL</p>
+      </div>
+      <div class="top-status">
+        <span class="status-dot"></span>
+        BOT CONTROL
+      </div>
+    </header>
+
+    <section id="loginCard" class="login-card">
+      <div class="hero-icon">RLS</div>
+      <h2>OWNER ACCESS REQUIRED</h2>
+      <p>Login with Discord to access the Real Life SMP control panel.</p>
+      <a href="/auth/discord" class="login-btn">LOGIN WITH DISCORD</a>
+      <small>Only the official server owner can access this dashboard.</small>
+    </section>
+
+    <section id="ownerPanel" class="dashboard-content" hidden>
+      <div class="welcome">
+        <div>
+          <span class="eyebrow">OWNER CONTROL CENTER</span>
+          <h2>Welcome back, <span>SPIDER</span></h2>
+          <p>Manage your REAL LIFE SMP Discord bot from one place.</p>
+        </div>
+        <div class="owner-tag">♛ SERVER OWNER</div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span>BOT STATUS</span>
+          <h2 id="botStatus">CHECKING...</h2>
+          <small>Connection status</small>
+        </article>
+        <article class="stat-card">
+          <span>SERVER MEMBERS</span>
+          <h2 id="memberCount">--</h2>
+          <small>Discord server members</small>
+        </article>
+        <article class="stat-card">
+          <span>OPEN TICKETS</span>
+          <h2 id="ticketCount">--</h2>
+          <small>Support requests</small>
+        </article>
+        <article class="stat-card">
+          <span>SERVER SECURITY</span>
+          <h2 class="secure">PROTECTED</h2>
+          <small>Owner-only access</small>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>CONTROL MODULES</h2>
+          <p>Choose a section to manage your server.</p>
+        </div>
+      </div>
+
+      <div class="modules-grid">
+        <article class="module-card">
+          <span>▤</span>
+          <h3>Ticket Management</h3>
+          <p>Manage support ticket settings.</p>
+          <button data-open="tickets">OPEN MODULE →</button>
+        </article>
+        <article class="module-card">
+          <span>⚒</span>
+          <h3>Moderation</h3>
+          <p>Manage moderation features.</p>
+          <button data-open="moderation">OPEN MODULE →</button>
+        </article>
+        <article class="module-card">
+          <span>＄</span>
+          <h3>Economy System</h3>
+          <p>Manage server economy settings.</p>
+          <button data-open="economy">OPEN MODULE →</button>
+        </article>
+        <article class="module-card">
+          <span>⚙</span>
+          <h3>Bot Settings</h3>
+          <p>Configure dashboard options.</p>
+          <button data-open="settings">OPEN MODULE →</button>
+        </article>
+      </div>
+
+      <div class="notice">
+        <strong>IMPORTANT</strong>
+        <p>This is the dashboard interface. Live bot controls and statistics need backend API integration before they can work.</p>
+      </div>
+    </section>
+
+    <footer>© 2027 REAL LIFE SMP · OWNER DASHBOARD</footer>
+  </main>
+</div>
+
+<script src="/app.js"></script>
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const sidebar = document.getElementById("sidebar");
+
+  menuBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("show");
+  });
+
+  document.querySelectorAll("[data-page], [data-open]").forEach(button => {
+    button.addEventListener("click", () => {
+      const page = button.dataset.page || button.dataset.open;
+
+      document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.toggle("active", item.dataset.page === page);
+      });
+
+      document.getElementById("pageTitle").textContent =
+        page.charAt(0).toUpperCase() + page.slice(1);
+
+      sidebar.classList.remove("show");
+    });
+  });
+</script>
+
+</body>
+</html>
